@@ -1,1 +1,129 @@
-<h1>Our Wealth Engine coming live</h1>
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Wealth Engine</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+padding:20px;
+}
+.card{
+background:#111827;
+padding:16px;
+border-radius:12px;
+margin-bottom:16px;
+}
+h1{margin-top:0}
+button{
+padding:10px;
+border-radius:8px;
+border:none;
+background:#2563eb;
+color:white;
+font-weight:bold;
+margin:5px;
+}
+input{width:100%}
+.green{color:#22c55e;font-weight:bold}
+.red{color:#f87171;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<h1>OUR WEALTH ENGINE</h1>
+
+<div class="card">
+<h3>Family Net Worth</h3>
+<h2 id="total">₹0</h2>
+<div>You: ₹<span id="you">0</span></div>
+<div>Son: ₹<span id="son">0</span></div>
+<div>Wife: ₹<span id="wife">0</span></div>
+<div>Daughter: ₹<span id="daughter">0</span></div>
+</div>
+
+<div class="card">
+<h3>Projection</h3>
+
+Years: <span id="yearsVal">5</span>
+<input type="range" min="1" max="15" value="5" id="years">
+
+Annual Investment ₹: <span id="annualVal">200000</span>
+<input type="range" min="0" max="1000000" step="50000" value="200000" id="annual">
+
+<div>
+<button onclick="setRate(0.10)">Conservative</button>
+<button onclick="setRate(0.15)">Base</button>
+<button onclick="setRate(0.20)">Aggressive</button>
+</div>
+
+<h2 class="green" id="future">₹0</h2>
+</div>
+
+<div class="card">
+<h3>Add Investment</h3>
+<select id="owner">
+<option>You</option>
+<option>Son</option>
+<option>Wife</option>
+<option>Daughter</option>
+</select>
+<input id="amount" placeholder="Amount ₹">
+<button onclick="add()">Add</button>
+</div>
+
+<script>
+let data={
+you:2900000,
+son:320000,
+wife:150000,
+daughter:50000
+};
+
+function update(){
+document.getElementById("you").innerText=data.you.toLocaleString();
+document.getElementById("son").innerText=data.son.toLocaleString();
+document.getElementById("wife").innerText=data.wife.toLocaleString();
+document.getElementById("daughter").innerText=data.daughter.toLocaleString();
+let total=data.you+data.son+data.wife+data.daughter;
+document.getElementById("total").innerText="₹"+total.toLocaleString();
+}
+update();
+
+function add(){
+let owner=document.getElementById("owner").value.toLowerCase();
+let amt=+document.getElementById("amount").value;
+if(!amt)return;
+data[owner]+=amt;
+update();
+}
+
+let rate=0.15;
+function setRate(r){rate=r;calc();}
+
+function calc(){
+let years=+document.getElementById("years").value;
+let annual=+document.getElementById("annual").value;
+document.getElementById("yearsVal").innerText=years;
+document.getElementById("annualVal").innerText=annual;
+
+let total=data.you+data.son+data.wife+data.daughter;
+let val=total;
+
+for(let i=0;i<years;i++){
+val=val*(1+rate)+annual;
+}
+document.getElementById("future").innerText="₹"+Math.round(val).toLocaleString();
+}
+
+document.getElementById("years").oninput=calc;
+document.getElementById("annual").oninput=calc;
+calc();
+</script>
+
+</body>
+</html>
